@@ -26,6 +26,9 @@
       --color-accent-green: #5af78e;
       --color-accent-red: #ff6c6c;
       --color-accent-yellow: #e3b341;
+      --tier-expert: var(--color-accent-green);
+      --tier-advanced: var(--color-accent);
+      --tier-proficient: var(--color-accent-yellow);
       --color-border: #2a3040;
       --color-nav-bg: rgba(10, 14, 20, 0.95);
       --color-input-bg: #131824;
@@ -89,6 +92,9 @@
       --color-accent-green: #2d9a5f;
       --color-accent-red: #d32f2f;
       --color-accent-yellow: #c49000;
+      --tier-expert: #17663c;
+      --tier-advanced: #006776;
+      --tier-proficient: #7a5a00;
       --color-border: #d0d0d0;
       --color-nav-bg: rgba(246, 242, 236, 0.95);
       --color-input-bg: #f2ede5;
@@ -692,14 +698,18 @@
     .status-panels {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-4);
-    }
-
-    .status-panel {
-      background: var(--color-bg-secondary);
+      gap: 0;
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      background: var(--color-bg-secondary);
+    }
+
+    .status-panel {
+      overflow: hidden;
+    }
+    .status-panel + .status-panel {
+      border-left: 1px solid var(--color-border);
     }
 
     .panel-header {
@@ -714,40 +724,67 @@
       gap: var(--space-2);
     }
 
-    .skill-bar-item {
+    .tier-expert { --tier-color: var(--tier-expert); }
+    .tier-advanced { --tier-color: var(--tier-advanced); }
+    .tier-proficient { --tier-color: var(--tier-proficient); }
+
+    .status-reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity var(--duration-slow) var(--ease-out-expo) calc(var(--i, 0) * 80ms),
+        transform var(--duration-slow) var(--ease-out-expo) calc(var(--i, 0) * 80ms),
+        background-color var(--duration-fast) var(--ease-in-out);
+    }
+    .status-reveal.is-active {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Tiered ledger */
+    .status-list {
       display: flex;
+      flex-direction: column;
+      padding: var(--space-2) 0;
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
       align-items: center;
-      gap: var(--space-2);
+      gap: var(--space-3);
       padding: var(--space-2) var(--space-3);
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-sm);
     }
-
-    .skill-bar-name {
-      min-width: 140px;
+    .ledger-row:hover {
+      background: var(--color-bg-card);
+    }
+    .ledger-name {
       color: var(--color-text-primary);
+      overflow-wrap: anywhere;
     }
-
-    .skill-bar-track {
-      flex: 1;
-      height: 6px;
+    .ledger-tier {
+      color: var(--tier-color);
+      font-size: var(--text-xs);
+      white-space: nowrap;
+    }
+    .ledger-rating {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .rating-block {
+      width: 6px;
+      height: 14px;
+      border-radius: 1px;
       background: var(--color-border);
-      border-radius: 3px;
-      overflow: hidden;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform var(--duration-slow) var(--ease-out-expo),
+                  background-color var(--duration-base) var(--ease-in-out);
+      transition-delay: calc(var(--i, 0) * 80ms + var(--b, 0) * 50ms);
     }
-
-    .skill-bar-fill {
-      height: 100%;
-      background: var(--color-accent);
-      border-radius: 3px;
-      transition: width 1s var(--ease-out-expo);
-    }
-
-    .skill-bar-percent {
-      min-width: 32px;
-      text-align: right;
-      color: var(--color-text-secondary);
-    }
+    .rating-block.on { background: var(--tier-color); }
+    .ledger-row.is-active .rating-block { transform: scaleY(1); }
 
     /* ================================
        7. Portfolio
@@ -1068,6 +1105,10 @@
       .hero-content { max-width: 100%; padding: var(--space-4); }
       .hero-btn { display: none; }
       .status-panels { grid-template-columns: 1fr; }
+      .status-panel + .status-panel {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+      }
       .portfolio-grid { grid-template-columns: 1fr; }
 
       .about-panel { padding: var(--space-3); }
@@ -1104,7 +1145,8 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .skill-bar-fill { transition: none !important; }
+      .status-reveal { opacity: 1 !important; transform: none !important; }
+      .rating-block { transform: scaleY(1) !important; transition: none !important; }
       .cursor { animation: none !important; opacity: 1 !important; }
       .section { animation: none !important; }
     }
@@ -1198,11 +1240,11 @@
           <div class="status-panels">
             <div class="status-panel">
               <div class="panel-header"><span class="prompt">&gt;_</span> <span data-i18n="status_skills">Skills</span></div>
-              <div class="skill-bars" id="skillBars"></div>
+              <div class="status-list" id="skillBars"></div>
             </div>
             <div class="status-panel">
               <div class="panel-header"><span class="prompt">&gt;_</span> <span data-i18n="status_runtime">Runtime</span></div>
-              <div class="skill-bars" id="runtimeBars"></div>
+              <div class="status-list" id="runtimeBars"></div>
             </div>
           </div>
         </div>
@@ -1313,6 +1355,9 @@
         status_title: '系統狀態',
         status_skills: 'Skills',
         status_runtime: 'Runtime',
+        status_tier_expert: '精通',
+        status_tier_advanced: '熟練',
+        status_tier_proficient: '良好',
         portfolio_title: '作品集',
         about_title: 'about --verbose',
         about_intro: '擁有 20+ 年 Linux/UNIX 系統管理經驗的資深 IT 工程師，近年積極轉型投入 AI/RAG 應用開發。熱衷探索開源專案並將技術落地應用於實際場景。',
@@ -1341,6 +1386,9 @@
         status_title: 'System Status',
         status_skills: 'Skills',
         status_runtime: 'Runtime',
+        status_tier_expert: 'EXPERT',
+        status_tier_advanced: 'ADVANCED',
+        status_tier_proficient: 'PROFICIENT',
         portfolio_title: 'Portfolio',
         about_title: 'about --verbose',
         about_intro: 'Senior IT professional with 20+ years of Linux/UNIX system administration experience, now actively transitioning into AI/RAG application development. Passionate about open-source projects and applying technology to real-world scenarios.',
@@ -1967,17 +2015,29 @@
       }
     };
 
+    function skillTier(level) {
+      if (level >= 90) return { key: 'expert', steps: 5 };
+      if (level >= 80) return { key: 'advanced', steps: 4 };
+      return { key: 'proficient', steps: 3 };
+    }
+
     function renderSkillBars() {
+      const tierLabel = key => i18nData[lang.current]['status_tier_' + key];
       ['skillBars', 'runtimeBars'].forEach(id => {
         const container = document.getElementById(id);
         const data = id === 'skillBars' ? skillsData.skills : skillsData.runtime;
-        container.innerHTML = data.map(s => `
-          <div class="skill-bar-item">
-            <span class="skill-bar-name">${s.name}</span>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%" data-level="${s.level}"></div></div>
-            <span class="skill-bar-percent">${s.level}%</span>
-          </div>
-        `).join('');
+        container.innerHTML = data.map((s, i) => {
+          const tier = skillTier(s.level);
+          const blocks = Array.from({ length: 5 }, (_, b) =>
+            `<span class="rating-block${b < tier.steps ? ' on' : ''}" style="--b:${b}"></span>`
+          ).join('');
+          return `
+            <div class="ledger-row status-reveal tier-${tier.key}" style="--i:${i}">
+              <span class="ledger-name">${s.name}</span>
+              <span class="ledger-tier">${tierLabel(tier.key)}</span>
+              <span class="ledger-rating" aria-hidden="true">${blocks}</span>
+            </div>`;
+        }).join('');
       });
       animateSkillBars();
     }
@@ -2088,17 +2148,20 @@
     // 8. Skill Bar Animation
     // ================================
     function animateSkillBars() {
-      const fills = document.querySelectorAll('.skill-bar-fill');
+      const items = document.querySelectorAll('.status-reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(item => item.classList.add('is-active'));
+        return;
+      }
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            const level = entry.target.dataset.level;
-            setTimeout(() => { entry.target.style.width = level + '%'; }, 100);
+            entry.target.classList.add('is-active');
             observer.unobserve(entry.target);
           }
         });
       }, { threshold: 0.1 });
-      fills.forEach(fill => observer.observe(fill));
+      items.forEach(item => observer.observe(item));
     }
 
     // ================================
