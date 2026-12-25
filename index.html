@@ -125,9 +125,7 @@
       border-bottom: 1px solid var(--color-border);
       z-index: 1000;
       overflow: visible;
-      transition: transform var(--duration-base) var(--ease-in-out);
     }
-    .nav.hidden { transform: translateY(-100%); }
 
     .nav-inner {
       max-width: var(--max-width);
@@ -442,7 +440,7 @@
       color: var(--color-accent);
       margin-bottom: var(--space-1);
     }
-    .hero-title {
+    .hero-content .hero-title {
       font-family: var(--font-mono);
       font-size: clamp(1.4rem, 3.5vw, 2.4rem);
       font-weight: 700;
@@ -1217,6 +1215,7 @@
             <button class="tab active" data-filter="ai_rag"><span class="prompt">&gt;_</span> ai_rag</button>
             <button class="tab" data-filter="infra"><span class="prompt">&gt;_</span> infra</button>
             <button class="tab" data-filter="embedded"><span class="prompt">&gt;_</span> embedded</button>
+            <button class="tab" data-filter="voip"><span class="prompt">&gt;_</span> voip</button>
           </div>
           <div class="portfolio-grid" id="portfolioGrid"></div>
         </div>
@@ -1358,6 +1357,7 @@
       {
         id: 'tw-hrgpt',
         category: 'ai_rag',
+        featured: false,
         title: 'TW-HRGPT',
         title_zh: '台灣人資法律 AI 小幫手',
         title_en: 'Taiwan HR & Legal AI Assistant',
@@ -1372,6 +1372,7 @@
       {
         id: 'thsr-mcp',
         category: 'ai_rag',
+        featured: false,
         title: '高鐵查詢 MCP',
         title_zh: '台灣高鐵查詢 MCP',
         title_en: 'THSR Query MCP',
@@ -1428,6 +1429,7 @@
       {
         id: 'aix-x86',
         category: 'infra',
+        featured: false,
         title: 'AIX on x86 虛擬化',
         title_zh: 'AIX 7200 在 x86_64 上虛擬化',
         title_en: 'Running AIX 7200 on x86_64 with QEMU',
@@ -1467,6 +1469,48 @@
         thumbnail_abbr: 'NRFM',
         thumbnail_gradient: 'linear-gradient(135deg, #0a0e14 0%, #1a3a1a 50%, #5af78e 100%)',
         thumbnail_img: 'assets/screenshots/nextradio.jpg'
+      },
+      {
+        id: 'sip-web-phone',
+        category: 'voip',
+        title: 'SIP Web Phone',
+        title_zh: '瀏覽器 SIP 話機',
+        title_en: 'Browser SIP Web Phone',
+        desc_zh: '純靜態瀏覽器 SIP 話機：vendored JsSIP 直接以 WSS 連線 SIP 伺服器，通話音訊走 WebRTC，無後端、無 build 步驟。',
+        desc_en: 'Static browser SIP phone: vendored JsSIP connects directly to the SIP server over WSS with WebRTC audio — no backend, no build step.',
+        tags: ['SIP', 'JsSIP', 'WebRTC', 'Web Phone'],
+        github: 'https://github.com/a-lang/sip-web-phone',
+        thumbnail_abbr: 'SWP',
+        thumbnail_gradient: 'linear-gradient(135deg, #0a0e14 0%, #3a2a0a 50%, #ffb020 100%)',
+        thumbnail_img: 'assets/screenshots/sip-web-phone.png'
+      },
+      {
+        id: 'jev-call-router',
+        category: 'voip',
+        title: 'JEV Call Router',
+        title_zh: 'AI 智慧總機路由',
+        title_en: 'AI Call Router',
+        desc_zh: '開源 AI 智慧總機自架方案。來電者直接說需求，AI 判斷意圖後自動轉接到正確的分機或佇列，以自然語言取代傳統 IVR 按鍵選單。',
+        desc_en: 'Self-hosted AI call router. Callers state their request; AI classifies intent and routes to the right extension or queue, replacing IVR keypad menus with natural language.',
+        tags: ['Asterisk', 'FreePBX', 'STT', 'ASR'],
+        github: 'https://github.com/a-lang/jev-call-router',
+        thumbnail_abbr: 'JEV',
+        thumbnail_gradient: 'linear-gradient(135deg, #0a0e14 0%, #3a2a0a 50%, #ffb020 100%)',
+        thumbnail_img: 'assets/screenshots/jev-call-router.png'
+      },
+      {
+        id: 'dial-by-name',
+        category: 'voip',
+        title: 'Dial by Name',
+        title_zh: '中文語音撥號',
+        title_en: 'Chinese Voice Dial by Name',
+        desc_zh: 'FreePBX／Asterisk 中文語音撥號參考實作：來電者說出姓名，以拼音比對與部門收斂候選，必要時追問一次，再轉接分機。',
+        desc_en: 'FreePBX/Asterisk reference implementation for Chinese voice dial-by-name: caller speaks a name, pinyin matching and department narrowing pick the extension, with one follow-up if needed.',
+        tags: ['Asterisk', 'FreePBX', 'AGI', 'STT'],
+        github: 'https://github.com/a-lang/dial-by-name',
+        thumbnail_abbr: 'DBN',
+        thumbnail_gradient: 'linear-gradient(135deg, #0a0e14 0%, #3a2a0a 50%, #ffb020 100%)',
+        thumbnail_img: 'assets/screenshots/dial-by-name.png'
       }
     ];
 
@@ -1710,23 +1754,6 @@
       }
     };
 
-    // Nav scroll hide/show
-    const navScroll = {
-      lastScroll: 0,
-      init() {
-        window.addEventListener('scroll', () => {
-          const current = window.scrollY;
-          const navEl = document.getElementById('nav');
-          if (current > this.lastScroll && current > 100) {
-            navEl.classList.add('hidden');
-          } else {
-            navEl.classList.remove('hidden');
-          }
-          this.lastScroll = current;
-        }, { passive: true });
-      }
-    };
-
     // ================================
     // 6. Render Functions
     // ================================
@@ -1742,7 +1769,7 @@
       const track = document.getElementById('carouselTrack');
       const dots = document.getElementById('carouselDots');
       const isZh = lang.current === 'zh';
-      const items = projectsData;
+      const items = projectsData.filter(p => p.featured !== false);
 
       track.innerHTML = items.map(p => `
         <article class="hero-slide" style="background-image:url('${p.thumbnail_img}'), ${p.thumbnail_gradient};">
@@ -2094,7 +2121,6 @@
       theme.init();
       lang.init();
       nav.init();
-      navScroll.init();
       renderFeatured();
       renderSkillBars();
       renderSkillsTree();

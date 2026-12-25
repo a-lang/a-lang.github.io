@@ -38,11 +38,13 @@ CSS custom properties in `:root` define the entire design system. Light theme ov
 
 ```bash
 # Open locally
-python3 -m http.server 8080
-# → http://localhost:8080
+python3 -m http.server 8756
+# → http://localhost:8756
 ```
 
-No lint, test, or build commands — this is a static HTML file.
+### 網頁驗收（E2E）
+
+網頁驗收一律採 E2E：以真實瀏覽器開啟 served URL（非靜態檢查原始碼），走完互動流程（主題切換、語言切換、重新載入後狀態保持），並在桌面與行動視窗、zh/en × dark/light 各組合下截圖存證。驗收結論必須附截圖，console 不得有錯誤或失敗請求。
 
 ## Git Workflow
 
