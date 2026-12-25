@@ -855,46 +855,49 @@
     }
 
     .skill-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: var(--space-1) 0;
+      position: relative;
+      padding: var(--space-2) 0 var(--space-2) 28px;
     }
 
-    .tree-prefix {
-      font-family: var(--font-mono);
-      color: var(--color-text-secondary);
-      min-width: 24px;
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: calc(var(--space-2) + 0.75em);
+      width: 18px;
+      border-top: 1px solid var(--color-text-secondary);
+    }
+
+    .skill-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid var(--color-text-secondary);
+    }
+
+    .skill-item:last-child::after {
+      bottom: auto;
+      height: calc(var(--space-2) + 0.75em);
+    }
+
+    .skill-body {
+      line-height: 1.5;
     }
 
     .skill-name {
       font-family: var(--font-mono);
-      font-size: var(--text-sm);
+      font-size: var(--text-base);
+      font-weight: 600;
       color: var(--color-text-primary);
-      min-width: 180px;
     }
 
-    .skill-bar-track {
-      flex: 1;
-      height: 6px;
-      background: var(--color-border);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      height: 100%;
-      background: var(--color-accent);
-      border-radius: 3px;
-      transition: width 1s var(--ease-out-expo);
-    }
-
-    .skill-percent {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
+    .skill-desc {
+      font-size: var(--text-sm);
       color: var(--color-text-secondary);
-      min-width: 32px;
-      text-align: right;
+      line-height: 1.6;
+      margin-top: 2px;
     }
 
     /* Work Timeline */
@@ -1073,8 +1076,9 @@
       .hero-title { font-size: var(--text-2xl); }
       .section { padding: var(--space-4) var(--space-3); }
 
-      .skill-name { min-width: 100px; }
       .work-item { padding-left: var(--space-3); }
+      .skill-item { padding-left: 24px; }
+      .skill-item::before { width: 14px; }
 
       .card-thumbnail-abbr { font-size: 1.2rem; }
     }
@@ -1535,38 +1539,138 @@
         category_zh: '系統管理',
         category_en: 'SYSTEM ADMINISTRATION',
         items: [
-          { name: 'Linux / AIX / Windows', level: 95 },
-          { name: 'VMware / KVM / Docker', level: 80 },
-          { name: 'Network & Firewall', level: 80 },
-          { name: 'Monitoring (Nagios等)', level: 90 }
+          {
+            name_zh: 'Linux / IBM AIX',
+            name_en: 'Linux / IBM AIX',
+            desc_zh: '20+ 年生產環境系統管理（RedHat、Ubuntu、Debian、CentOS、SuSE），權限管理、安全監控、故障排除與服務復原',
+            desc_en: '20+ years of production Linux/UNIX administration (RedHat, Ubuntu, Debian, CentOS, SuSE): access control, security monitoring, troubleshooting and service recovery'
+          },
+          {
+            name_zh: '監控與日誌',
+            name_en: 'Monitoring & Logging',
+            desc_zh: 'Prometheus + Grafana + Node Exporter 自建主機監控；Grafana + Telegraf + InfluxDB 建置 DB2 效能儀表板；Nagios、Cacti、njmon、Graylog、SIEM',
+            desc_en: 'Self-built Linux host monitoring with Prometheus + Grafana + Node Exporter; DB2 performance dashboard with Grafana + Telegraf + InfluxDB; Nagios, Cacti, njmon, Graylog, SIEM'
+          },
+          {
+            name_zh: '虛擬化與雲端',
+            name_en: 'Virtualization & Cloud',
+            desc_zh: 'VMware ESXi/vCenter、KVM、Proxmox、XenServer、Docker；AWS EC2、GCP、Oracle Cloud',
+            desc_en: 'VMware ESXi/vCenter, KVM, Proxmox, XenServer, Docker; AWS EC2, GCP, Oracle Cloud'
+          },
+          {
+            name_zh: '網路與安全',
+            name_en: 'Networking & Security',
+            desc_zh: 'TCP/IP、DNS、防火牆/iptables、OpenWRT、VPN（WireGuard、OpenVPN、L2TP、PPTP）、Fail2Ban、Suricata IDS、Nessus',
+            desc_en: 'TCP/IP, DNS, firewall/iptables, OpenWRT, VPN (WireGuard, OpenVPN, L2TP, PPTP), Fail2Ban, Suricata IDS, Nessus'
+          }
         ]
       },
       {
         category_zh: '資料庫',
         category_en: 'DATABASE',
         items: [
-          { name: 'IBM DB2', level: 95 },
-          { name: 'Oracle', level: 80 },
-          { name: 'MySQL', level: 75 }
+          {
+            name_zh: 'IBM DB2',
+            name_en: 'IBM DB2',
+            desc_zh: '12+ 年生產資料庫管理：效能調校、備份／還原、跨主機移轉',
+            desc_en: '12+ years of production database administration: performance tuning, backup/restore, migration between hosts'
+          },
+          {
+            name_zh: 'Oracle',
+            name_en: 'Oracle',
+            desc_zh: '資料庫管理、效能調校、備份／還原',
+            desc_en: 'Database administration, performance tuning, backup/restore'
+          },
+          {
+            name_zh: 'MySQL',
+            name_en: 'MySQL',
+            desc_zh: '建置與維護',
+            desc_en: 'Setup and maintenance'
+          }
+        ]
+      },
+      {
+        category_zh: '語音與網路',
+        category_en: 'VOIP & NETWORKING',
+        items: [
+          {
+            name_zh: 'Asterisk / FreePBX',
+            name_en: 'Asterisk / FreePBX',
+            desc_zh: '15+ 年建置與維護：IVR、通話錄音、CTI／CRM 整合、Click-to-Call、Outbound Load Balancing、DRBD 容錯備援',
+            desc_en: '15+ years building and maintaining Asterisk/FreePBX systems: IVR, call recording, CTI/CRM integration, click-to-call, outbound load balancing, DRBD failover'
+          },
+          {
+            name_zh: 'SIP / WebRTC',
+            name_en: 'SIP / WebRTC',
+            desc_zh: 'SIP 訊令除錯（Wireshark）、G.711／G.729、VoIP Gateway（Dinstar、Cisco SPA 等）；作品：瀏覽器 SIP 話機（JsSIP + WebRTC）',
+            desc_en: 'SIP signaling debugging (Wireshark), G.711/G.729, VoIP gateways (Dinstar, Cisco SPA); project: browser SIP web phone (JsSIP + WebRTC)'
+          }
         ]
       },
       {
         category_zh: 'AI 與生成式',
         category_en: 'AI & GENERATIVE',
         items: [
-          { name: 'RAG / LangChain', level: 70 },
-          { name: 'LLM API (多家)', level: 70 },
-          { name: 'Ollama / LM Studio', level: 75 },
-          { name: 'MCP / Agent', level: 60 }
+          {
+            name_zh: 'RAG 應用開發',
+            name_en: 'RAG Application Development',
+            desc_zh: 'LangChain 框架、Vector DB（Chroma）、Rerank／MultiQuery／Hybrid 檢索；作品：TW-HRGPT 企業內部問答',
+            desc_en: 'LangChain, vector databases (Chroma), Rerank/MultiQuery/Hybrid retrieval; project: TW-HRGPT internal knowledge Q&A'
+          },
+          {
+            name_zh: 'LLM 整合與 API 開發',
+            name_en: 'LLM Integration & API Development',
+            desc_zh: 'OpenAI、Gemini Flash、Llama 等模型串接；FastAPI 圖片文字辨識服務（Gemini OCR API）、MCP 協定工具（台灣高鐵查詢 MCP）',
+            desc_en: 'OpenAI, Gemini Flash and Llama integrations; FastAPI image OCR service (Gemini OCR API); MCP tool server (THSR timetable query MCP)'
+          },
+          {
+            name_zh: '本地 LLM 部署',
+            name_en: 'Local LLM Deployment',
+            desc_zh: 'Ollama、LM Studio、Hugging Face 開源模型自架',
+            desc_en: 'Self-hosted open models with Ollama, LM Studio and Hugging Face'
+          },
+          {
+            name_zh: '語音 AI 與總機自動化',
+            name_en: 'Voice AI & PBX Automation',
+            desc_zh: 'Asterisk／FreePBX 整合語音辨識（STT／ASR）與意圖路由；作品：AI 智慧總機路由、中文語音撥號',
+            desc_en: 'STT/ASR and intent-based routing on Asterisk/FreePBX; projects: AI call router, Chinese voice dial-by-name'
+          },
+          {
+            name_zh: '提示工程與應用部署',
+            name_en: 'Prompt Engineering & App Deployment',
+            desc_zh: 'Prompt 設計、Streamlit 應用；認證：iPAS+ AI 應用規劃師（初級）、IBM AI Fundamentals、Gemini Certified Educator',
+            desc_en: 'Prompt design, Streamlit apps; certifications: iPAS+ AI Application Planner (entry), IBM AI Fundamentals, Gemini Certified Educator'
+          }
         ]
       },
       {
         category_zh: '程式開發',
         category_en: 'CODING',
         items: [
-          { name: 'Python', level: 75 },
-          { name: 'Shell / Bash', level: 95 },
-          { name: 'PHP / JavaScript', level: 60 }
+          {
+            name_zh: 'Python',
+            name_en: 'Python',
+            desc_zh: 'API 服務（FastAPI）、自動化腳本、嵌入式 Linux 應用（NextRadio）；Jupyter',
+            desc_en: 'API services (FastAPI), automation scripts, embedded Linux app (NextRadio); Jupyter'
+          },
+          {
+            name_zh: 'Shell / Bash',
+            name_en: 'Shell / Bash',
+            desc_zh: '系統維運自動化與備份排程',
+            desc_en: 'Operations automation and scheduled backups'
+          },
+          {
+            name_zh: 'PHP / JavaScript',
+            name_en: 'PHP / JavaScript',
+            desc_zh: '既有系統整合與網頁前端開發',
+            desc_en: 'Legacy system integration and web frontend development'
+          },
+          {
+            name_zh: 'DevOps',
+            name_en: 'DevOps',
+            desc_zh: 'Docker、Kubernetes（自學實作）、Git、Ansible、Puppet、GitHub Actions CI/CD',
+            desc_en: 'Docker, Kubernetes (self-study/hands-on lab), Git, Ansible, Puppet, GitHub Actions CI/CD'
+          }
         ]
       }
     ];
@@ -1882,14 +1986,13 @@
       const container = document.getElementById('skillsTree');
       const isZh = lang.current === 'zh';
       container.innerHTML = skillsTreeData.map(cat => {
-        const items = cat.items.map((item, i) => {
-          const prefix = i === cat.items.length - 1 ? '└──' : '├──';
+        const items = cat.items.map(item => {
           return `
             <div class="skill-item">
-              <span class="tree-prefix">${prefix}</span>
-              <span class="skill-name">${item.name}</span>
-              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%" data-level="${item.level}"></div></div>
-              <span class="skill-percent">${item.level}%</span>
+              <div class="skill-body">
+                <div class="skill-name">${isZh ? item.name_zh : item.name_en}</div>
+                <div class="skill-desc">${isZh ? item.desc_zh : item.desc_en}</div>
+              </div>
             </div>`;
         }).join('');
         return `
@@ -1898,7 +2001,6 @@
             ${items}
           </div>`;
       }).join('');
-      animateSkillBars();
     }
 
     function renderWorkTimeline() {
