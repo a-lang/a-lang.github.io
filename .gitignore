@@ -9,6 +9,7 @@ venv/
 ENV/
 env/
 *.egg-info/
+.e2e/
 
 # Environment variables
 .env

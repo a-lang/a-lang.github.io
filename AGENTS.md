@@ -19,14 +19,6 @@ A-Lang's resume-style personal website. Single static HTML file with terminal da
 - Company names in `workData` are deliberately anonymized (industry + size format, e.g. "半導體公司（1000+ 人）") — do not use real company names
 - No real name, phone, address, or photos anywhere on the site; pen name is "A-Lang"
 
-## Design System Tokens
-
-CSS custom properties in `:root` define the entire design system. Light theme overrides are in `.light-theme`. When modifying colors, spacing, or typography, always edit the variables first — never hardcode values in individual rules.
-
-- Primary accent: `--color-accent` (#00e5ff dark / #007a8a light)
-- Font stack: JetBrains Mono (code/headings) → Inter (body) → Noto Sans TC (Chinese)
-- Spacing base: 8px
-
 ## Making Changes
 
 - **To update project data**: Edit the JS objects at the top of `<script>` (`featuredData`, `projectsData`, etc.). Each project has `thumbnail_gradient` and `thumbnail_abbr` for placeholder thumbnails.
@@ -45,12 +37,6 @@ python3 -m http.server 8756
 ### 網頁驗收（E2E）
 
 網頁驗收一律採 E2E：以真實瀏覽器開啟 served URL（非靜態檢查原始碼），走完互動流程（主題切換、語言切換、重新載入後狀態保持），並在桌面與行動視窗、zh/en × dark/light 各組合下截圖存證。驗收結論必須附截圖，console 不得有錯誤或失敗請求。
-
-## Git Workflow
-
-- Do NOT run `git commit`, `git push`, `git amend`, `git rebase`, or any other mutating git operation without explicit user confirmation in the current conversation.
-- After making code changes, always show a summary of the diff and ask "是否要 commit？" before committing.
-- Approval of a plan or "OK" does NOT imply approval to commit.
 
 ## Privacy
 
